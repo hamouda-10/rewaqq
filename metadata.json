@@ -1,0 +1,6 @@
+{
+  "name": "رِوَاق — جولة أثرية تفاعلية",
+  "description": "جولة متحفية تفاعلية باللغة العربية وخط الرقعة الاحترافي تستعرض أشهر القطع الأثرية في العالم وصورها ومواقع تواجدها وتاريخها.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

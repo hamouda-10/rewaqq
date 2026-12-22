@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@theme {
+  --font-ruqaa: "Aref Ruqaa", "Traditional Arabic", "Arabic Typesetting", serif;
+  --font-body: "Readex Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+:root {
+  --ink: #1d1b17;
+  --soft: rgba(29, 27, 23, 0.64);
+  --faint: rgba(29, 27, 23, 0.42);
+  --blue: #2a4bd8;
+  --blue-soft: rgba(42, 75, 216, 0.12);
+  --g: 0.34;
+  --line: rgba(255, 255, 255, 0.56);
+  --hair: rgba(29, 27, 23, 0.1);
+  --bg: #e9e3d8;
+  --ease-glass: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.ruqaa-full {
+  font-family: var(--font-ruqaa);
+}
+
+body.ruqaa-full .ruqaa-prose {
+  font-family: var(--font-ruqaa);
+  font-size: 15px;
+  line-height: 1.78;
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Signature frosted spatial-glass recipe: zero dark tints, zero scrims */
+.glass {
+  background: rgba(255, 255, 255, var(--g));
+  -webkit-backdrop-filter: blur(26px) saturate(1.25);
+  backdrop-filter: blur(26px) saturate(1.25);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 10px 34px rgba(70, 56, 30, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, min(0.82, calc(var(--g) + 0.24)));
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  backdrop-filter: blur(30px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 14px 40px rgba(70, 56, 30, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+/* Hotspot outward pulse ring */
+@keyframes hotspot-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring {
+  animation: hotspot-pulse 2.6s ease-out infinite;
+}
+
+/* Equalizer bars for active Arabic audio guide */
+@keyframes eq-bar {
+  0%,
+  100% {
+    height: 3px;
+  }
+  50% {
+    height: 11px;
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.72s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.58s ease-in-out infinite 0.18s;
+}
+.eq-bar-3 {
+  animation: eq-bar 0.8s ease-in-out infinite 0.34s;
+}
+
+/* Custom sleek range input for glass opacity */
+input[type="range"].glass-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 132px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(29, 27, 23, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].glass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(29, 27, 23, 0.18);
+  box-shadow: 0 2px 6px rgba(40, 32, 18, 0.18);
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-spring);
+}
+
+input[type="range"].glass-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].glass-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(29, 27, 23, 0.18);
+  box-shadow: 0 2px 6px rgba(40, 32, 18, 0.18);
+  cursor: pointer;
+}
+
+/* Soft scrollbars inside popovers when viewport is compact */
+.quiet-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 27, 23, 0.18) transparent;
+}
+.quiet-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.quiet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(29, 27, 23, 0.18);
+  border-radius: 999px;
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.popover-enter {
+  animation: popover-in 0.28s var(--ease-glass) forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 0.24s var(--ease-glass) forwards;
+}
+
+/* Luxury staggered text reveal when switching artifacts */
+@keyframes text-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.reveal-1 {
+  animation: text-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-2 {
+  animation: text-rise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+.reveal-3 {
+  animation: text-rise 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.reveal-4 {
+  animation: text-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+/* Ultra-gentle living breath on the sunlit museum hall */
+@keyframes hall-breathe {
+  0% {
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    transform: scale(1.032) translateZ(0);
+  }
+  100% {
+    transform: scale(1) translateZ(0);
+  }
+}
+
+.hall-breathe {
+  animation: hall-breathe 20s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+/* Smooth cobalt auto-tour countdown line along the dock bottom edge */
+@keyframes autotour-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.autotour-bar {
+  transform-origin: right center;
+  animation: autotour-fill 8s linear forwards;
+}
+
+/* Crisp glass entrance on initial mount */
+@keyframes float-in-top {
+  from {
+    opacity: 0;
+    margin-top: -14px;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+.mount-fade {
+  animation: text-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-swap-img {
+  from {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card-img-enter {
+  animation: card-swap-img 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle glass shimmer on active save/action feedback */
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.badge-pop {
+  animation: badge-pop 0.34s var(--ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-ring,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .hall-breathe,
+  .autotour-bar,
+  .reveal-1,
+  .reveal-2,
+  .reveal-3,
+  .reveal-4,
+  .card-img-enter,
+  .mount-fade,
+  .badge-pop {
+    animation: none !important;
+  }
+  .popover-enter,
+  .toast-enter {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle tick strip mask for the inspection ruler */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to left,
+    rgba(29, 27, 23, 0.56) 0 1px,
+    transparent 1px 8px
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+/* Focus accessibility */
+button:focus-visible,
+input:focus-visible,
+[role="slider"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
